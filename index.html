@@ -779,5 +779,11 @@ const _hs=document.getElementById('hostSkip');if(_hs)_hs.onclick=hostForceCPU;
 document.getElementById('roomline').textContent='';
 menuMain();
 </script>
+<script>
+/* Sin internet: guarda este juego en el dispositivo (solo funciona abierto desde https). */
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+}
+</script>
 </body>
 </html>
